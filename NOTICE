@@ -1,0 +1,47 @@
+Molaris
+Copyright (c) 2026 Molaris contributors
+https://github.com/OlegJakushkin/Molaris
+
+Original Molaris software is available under MIT OR Apache-2.0.
+The applicable third-party terms are retained for their respective material.
+
+TextureCraft 0.7.4
+Copyright (c) 2026 ArtCraft Team and the TextureCraft contributors
+https://github.com/storytold/texturecraft/tree/a9bcffc905db6ae3d9c421474ac21b5c3d692227
+MIT OR Apache-2.0
+This modified distribution adapts the orbit camera, geometry, picking,
+view mapping, styling and desktop interaction for an offline DICOM viewer.
+The painting, graph, baking, launcher and updater workflows were removed.
+
+craft-libs
+Copyright (c) 2026 ArtCraft Team and the craft-libs contributors
+https://github.com/storytold/craft-libs/tree/6086036ba1adcaca4dc460da2810a870b02a837a
+MIT OR Apache-2.0. The vendored craft-mesh subset contains local adaptations
+of the STL, OBJ and PLY readers and triangulation utilities.
+
+egui-phosphor 0.14.0
+Copyright (c) 2023 Romet Tagobert
+https://github.com/amPerl/egui-phosphor
+MIT OR Apache-2.0. Adapted in TextureCraft for egui 0.37.
+The Phosphor icon font retains its MIT license. Font notices for Phosphor,
+Ubuntu and the embedded egui defaults are under licenses/fonts.
+
+Public dental demonstration and neural upsampling model
+Wang et al., STS-Tooth, Scientific Data 12, 117 (2025), CC BY 4.0
+https://doi.org/10.5281/zenodo.10597292
+https://doi.org/10.1038/s41597-024-04306-9
+https://creativecommons.org/licenses/by/4.0/
+Data mirror https://huggingface.co/datasets/MedOtter/STS-3D-Tooth
+Demonstration and screenshots use a cropped, lightly noised and quantized
+derivative of ROI_L_008 with estimated tooth labels. The Molaris dental x4
+weights were trained from scratch on 3D patches from 16 public volumes.
+The example data, screenshots and upsampling weights carry CC BY 4.0.
+See demo/LICENSE-CC-BY-4.0 and superres/LICENSE-CC-BY-4.0.
+
+The optional UniversalLab model for tooth numbering comes from
+https://github.com/DCBIA-OrthoLab/SlicerAutomatedDentalTools/releases/tag/UNIVERSALLAB_MODEL
+It was used to create the demonstration label proposals. None of its
+weights and none of the PyTorch runtime are redistributed in the project.
+
+Molaris is an independent research and visualization tool. No project,
+dataset author, institution or reference product listed here endorses it.

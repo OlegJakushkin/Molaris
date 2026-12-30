@@ -1,0 +1,80 @@
+# Slim desktop fork of TextureCraft 0.7.4.
+[workspace]
+resolver = "3"
+members = ["crates/geom"]
+exclude = ["vendor"]
+default-members = [".", "crates/geom"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+
+[workspace.dependencies]
+texturecraft-geom = { path = "crates/geom" }
+glam = { version = "0.30", features = ["serde", "bytemuck"] }
+serde = { version = "1", features = ["derive"] }
+rayon = "1"
+
+[package]
+name = "molaris"
+description = "An offline DICOM and dental model viewer"
+version = "0.3.0"
+repository = "https://github.com/OlegJakushkin/Molaris"
+homepage = "https://olegjakushkin.github.io/Molaris/"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+texturecraft-geom.workspace = true
+glam.workspace = true
+serde.workspace = true
+rayon.workspace = true
+serde_json = "1"
+egui = "0.37"
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "glow", "accesskit", "clipboard", "x11", "wayland"] }
+egui-phosphor = { path = "vendor/egui-phosphor" }
+craft-mesh = { path = "vendor/craft-mesh" }
+image = { version = "0.25", default-features = false, features = ["png"] }
+rfd = "0.17"
+bytemuck = { version = "1", features = ["derive", "min_const_generics"] }
+pollster = "0.4"
+half = { version = "2", features = ["bytemuck"] }
+anyhow = "1"
+dicom-object = "0.10.1"
+dicom-dictionary-std = "0.10"
+dicom-pixeldata = { version = "0.10.1", default-features = false, features = ["native"] }
+walkdir = "2"
+isomesh = "0.0.15"
+meshopt = "0.7"
+nifti = "0.18"
+ndarray = "0.17"
+stl_io = "0.10"
+csv = "1"
+tempfile = "3"
+sha2 = "0.11"
+flate2 = "1"
+
+[build-dependencies]
+tiny-skia = "0.11"
+winresource = "0.1"
+
+[dev-dependencies]
+dicom-core = "0.10"
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.release]
+lto = false
+codegen-units = 16
+strip = "debuginfo"
+
+[lints.rust]
+unsafe_code = "forbid"

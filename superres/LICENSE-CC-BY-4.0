@@ -1,0 +1,23 @@
+Molaris dental ×4 weights (dental-x4.bin)
+Copyright © 2026 Molaris contributors
+
+The Molaris contributors license these weights under the Creative Commons
+Attribution 4.0 International license (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+For attribution, please retain the name Molaris dental ×4, the project URL,
+the attribution below, the license link, and an indication of any changes.
+https://github.com/OlegJakushkin/Molaris/tree/main/superres
+
+The model was trained from scratch on cropped and artificially downsampled
+examples derived solely from the public STS-Tooth dataset by Wang et al.,
+Scientific Data 12, 117 (2025), also under CC BY 4.0.
+https://doi.org/10.5281/zenodo.10597292
+https://doi.org/10.1038/s41597-024-04306-9
+https://huggingface.co/datasets/MedOtter/STS-3D-Tooth
+
+No source scan is included. This release is independent of the dataset
+creators and the data mirror. No endorsement or medical use is implied.
+Software source files in this folder use the repository's MIT OR Apache-2.0
+license. The separate optional tooth labelling model is not covered here.

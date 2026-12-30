@@ -1,0 +1,34 @@
+[
+  {
+    "name": "ROI/Unlabeled/Image/ROI_U_001.nii.gz",
+    "sha256": "06d8a3032539868e59837fab1c62751d06fdef7b28697f5cefca4c371c01ab5d"
+  },
+  {
+    "name": "ROI/Unlabeled/Image/ROI_U_002.nii.gz",
+    "sha256": "4536897baeb3b9d1de07cad097e9df48c8a75a42e6eee02f2de7dd2bbd2853e8"
+  },
+  {
+    "name": "ROI/Unlabeled/Image/ROI_U_003.nii.gz",
+    "sha256": "399ab631b186a25215230b37f1183128a508c15a4361c10940e47aeef38e105c"
+  },
+  {
+    "name": "ROI/Unlabeled/Image/ROI_U_004.nii.gz",
+    "sha256": "b9f2015ad1d5915a02ad78b58c216f5ffab3c0f736ba14ab279d242671f0d331"
+  },
+  {
+    "name": "ROI/Unlabeled/Image/ROI_U_105.nii.gz",
+    "sha256": "294f0264e525ab3051ae9a3787103d5f1cae00b9c1c69ff0530b58d78a1e8189"
+  },
+  {
+    "name": "ROI/Unlabeled/Image/ROI_U_106.nii.gz",
+    "sha256": "0bfe77c584fbce60a2fc14bec7e6a66d54b8a6938c5463f69311024ecf00a0a1"
+  },
+  {
+    "name": "ROI/Unlabeled/Image/ROI_U_107.nii.gz",
+    "sha256": "f4336e996e26d8287a9e6bd2dc02cff69211bf2cf4930f063c992761674961d5"
+  },
+  {
+    "name": "ROI/Unlabeled/Image/ROI_U_108.nii.gz",
+    "sha256": "0d0e39f812dc93558b7796ff9546a316d1d5e44e0d8516394956ebd05c1d219c"
+  }
+]

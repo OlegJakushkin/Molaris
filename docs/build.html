@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Molaris is a Rust workspace with a separate optional inference worker. The Windows x64 release is built with the MSVC toolchain. The standard viewer has no Python or libtorch depen">
+<meta name="referrer" content="no-referrer">
+<title>Build from source · Molaris Manual</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/manual.css">
+<script defer src="assets/search-index.js"></script>
+<script defer src="assets/manual.js"></script>
+</head>
+<body data-page="build">
+<a href="#article" class="skip">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg class="ic menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<a class="brand" href="index.html"><img width="32" height="32" src="assets/mark.svg" alt=""><strong>Molaris</strong><span>Manual</span></a>
+<nav class="tabs" aria-label="Topics"><a class="" href="index.html"><svg class="ic book" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg> Manual</a><a class="active" href="build.html"><svg class="ic code" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5m8 0 5-5-5-5m-2-3-4 16"/></svg> Developers</a></nav>
+<div class="right">
+<button id="find" aria-label="Search the manual" aria-keyshortcuts="/ Control+K Meta+K"><svg class="ic search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0zm-2.2 5.8L22 22"/></svg><span>Search the manual</span><kbd>/</kbd></button>
+<button id="theme" aria-label="Change theme" title="Change theme"><svg class="ic sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg><svg class="ic moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9.4 9.4 0 0 1 10 3 9.4 9.4 0 1 0 21 14Z"/></svg><svg class="ic system" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h20v13H2ZM12 17v4m-4 0h8"/></svg></button>
+<a class="github" rel="noreferrer" href="https://github.com/OlegJakushkin/Molaris" aria-label="Molaris on GitHub"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.25.8-.57v-2.28c-3.25.7-3.94-1.37-3.94-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.75 1.28 3.42.98.11-.76.41-1.28.75-1.57-2.6-.3-5.33-1.3-5.33-5.8 0-1.28.46-2.33 1.2-3.15-.12-.3-.52-1.49.12-3.1 0 0 .98-.32 3.22 1.2a11.22 11.22 0 0 1 5.87 0c2.23-1.52 3.21-1.2 3.21-1.2.64 1.61.24 2.8.12 3.1a4.54 4.54 0 0 1 1.2 3.15c0 4.5-2.74 5.5-5.35 5.8.43.36.8 1.07.8 2.17v3.29c0 .32.2.68.8.56A11.7 11.7 0 0 0 12 .6Z"/></svg><span>GitHub</span></a>
+</div>
+</div></header>
+<div class="veil" hidden></div>
+<div class="layout">
+<aside id="chapters">
+<div class="chapters-inner">
+<div class="mobile-title"><span>Contents</span><button id="closemenu" aria-label="Close navigation"><svg class="ic close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<nav aria-label="Manual chapters"><h3>Getting started</h3><a href="index.html">Introduction</a><a href="install.html">Install on Windows</a><a href="demo.html">Try the real scan</a><h3>Viewing scans</h3><a href="open.html">Open a scan or model</a><a href="navigation.html">Navigate and measure</a><a href="panorama.html">Curved panorama</a><h3>Teeth and surfaces</h3><a href="numbering.html">Tooth numbering</a><a href="regions.html">Contacts and regions</a><a href="segments.html">Edit segments</a><a href="meshes.html">Tooth meshes</a><a href="detail.html">4× dental detail</a><h3>Reference</h3><a href="privacy.html">Privacy and files</a><a href="shortcuts.html">Keyboard shortcuts</a><a href="help.html">Troubleshooting</a><h3>Development</h3><a href="build.html" aria-current="page">Build from source</a><a href="worker.html">Optional tooth model</a><a href="formats.html">CLI and formats</a><a href="credits.html">Sources and licenses</a></nav>
+<div class="sidefoot"><a href="https://github.com/OlegJakushkin/Molaris/releases/latest" rel="noreferrer"><svg class="ic download" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Windows download <svg class="ic external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a><p>Version 0.3.0</p></div>
+</div></aside>
+<main id="article">
+<div class="crumb"><a href="index.html">Molaris</a><svg class="ic chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Development</span></div>
+<h1>Build from source</h1>
+<article><p>Molaris is a Rust workspace with a separate optional inference worker. The Windows x64 release is built with the MSVC toolchain. The standard viewer has no Python or libtorch dependency.</p>
+<h2 id="windows-prerequisites">Windows prerequisites<a class="anchor" href="#windows-prerequisites" aria-label="Link to Windows prerequisites">#</a></h2>
+<p>Install <a rel="noreferrer" href="https://rustup.rs/">Rust with rustup</a> and the C++ desktop build tools with the Windows SDK. Keep the checkout in a folder called Molaris if you plan to use the development runtime layout. The repository pins a Rust toolchain and includes Cargo lockfiles.</p>
+<div class="code"><button aria-label="Copy code" title="Copy code"><svg class="ic copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><svg class="ic tick" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button><pre><code class="language-powershell">git clone https://github.com/OlegJakushkin/Molaris.git
+Set-Location Molaris
+cargo build --release --locked
+.\target\release\molaris.exe --demo
+</code></pre></div>
+<p>The first Cargo run may download crates and the pinned toolchain. Subsequent builds can use <strong>--offline</strong> when dependencies are cached.</p>
+<h2 id="run-the-checks">Run the checks<a class="anchor" href="#run-the-checks" aria-label="Link to Run the checks">#</a></h2>
+<div class="code"><button aria-label="Copy code" title="Copy code"><svg class="ic copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><svg class="ic tick" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button><pre><code class="language-powershell">rustup component add rustfmt clippy
+cargo fmt --all -- --check
+cargo clippy --release --locked --all-targets -- -D warnings
+cargo test --release --locked
+</code></pre></div>
+<p>The suite creates small DICOM fixtures, tests project and mask round trips, checks three-dimensional mesh topology, exercises tooth selection and compares the Rust CNN with a PyTorch reference. The analytic tooth shapes used in regression tests are independent of the public demo.</p>
+<h2 id="source-map">Source map<a class="anchor" href="#source-map" aria-label="Link to Source map">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>src/scan.rs, src/volume.rs</td>
+<td>DICOM discovery, decoding and spatial coordinates</td>
+</tr>
+<tr>
+<td>src/ui, src/render</td>
+<td>egui interaction, slices and 3D rendering</td>
+</tr>
+<tr>
+<td>src/dental</td>
+<td>FDI mapping, worker interface, signal cues, local registrations and selections</td>
+</tr>
+<tr>
+<td>src/meshing.rs, crates/geom</td>
+<td>Surface generation, subdivision, camera and picking</td>
+</tr>
+<tr>
+<td>src/superres.rs, superres</td>
+<td>Native inference, weights, training and evaluation</td>
+</tr>
+<tr>
+<td>neural</td>
+<td>Optional libtorch worker and converter</td>
+</tr>
+<tr>
+<td>demo</td>
+<td>Public scan, labels, license and regeneration code</td>
+</tr>
+<tr>
+<td>manual, docs</td>
+<td>Documentation sources and published static pages</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a rel="noreferrer" href="https://github.com/OlegJakushkin/Molaris/blob/main/docs/FEATURES.md">feature index</a> lists the implementation priorities and acceptance checks.</p>
+<h2 id="rebuild-the-manual">Rebuild the manual<a class="anchor" href="#rebuild-the-manual" aria-label="Link to Rebuild the manual">#</a></h2>
+<p>Edit numbered Markdown chapters in <strong>manual</strong>. Their first line defines the sidebar section and page title. The shared styles and behavior live in <strong>docs/assets</strong>. The builder generates HTML, table of contents links and a local search index.</p>
+<div class="code"><button aria-label="Copy code" title="Copy code"><svg class="ic copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><svg class="ic tick" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button><pre><code class="language-powershell">python -m pip install -r manual/requirements.txt
+python manual/build.py
+python manual/check.py
+</code></pre></div>
+<p>Open <strong>docs/index.html</strong> directly or publish the <strong>docs</strong> directory as static files. No server-side code or JavaScript framework is required.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation"><a href="help.html"><small><svg class="ic back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>Previous</small><strong>Troubleshooting</strong></a><a href="worker.html"><small><svg class="ic arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 14 0m-6-6 6 6-6 6"/></svg>Next</small><strong>Optional tooth model</strong></a></nav>
+<footer><span>Molaris · v0.3.0</span><a href="credits.html">Sources and licenses</a></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2><svg class="ic toc" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/></svg> On this page</h2><a href="#windows-prerequisites">Windows prerequisites</a><a href="#run-the-checks">Run the checks</a><a href="#source-map">Source map</a><a href="#rebuild-the-manual">Rebuild the manual</a><div class="toc-more"><a href="https://github.com/OlegJakushkin/Molaris/tree/main/manual" rel="noreferrer">Page source <svg class="ic external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a></div></nav>
+</div>
+<dialog id="search"><form method="dialog"><div class="input"><svg class="ic search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0zm-2.2 5.8L22 22"/></svg><input type="search" id="query" aria-label="Search chapters" placeholder="Search chapters or shortcuts…" autocomplete="off" spellcheck="false" autofocus><button aria-label="Close search"><kbd>Esc</kbd></button></div></form>
+<div id="matches" aria-live="polite"></div><div class="tips"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>Enter</kbd> Open <span>Search stays on this device</span></div></dialog>
+<dialog id="photo"><form method="dialog"><button aria-label="Close screenshot"><svg class="ic close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form><img alt=""><p></p></dialog>
+</body></html>

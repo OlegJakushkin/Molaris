@@ -1,0 +1,21 @@
+The Molaris demonstration volume, demonstration labels and screenshots of
+this example are derived from STS-Tooth, ROI_L_008, by Wang et al.,
+Scientific Data 12, 117 (2025). Original data and the derived data files
+in this directory are licensed under CC BY 4.0.
+https://doi.org/10.5281/zenodo.10597292
+https://doi.org/10.1038/s41597-024-04306-9
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+The data were obtained from the MedOtter mirror of STS-3D-Tooth.
+https://huggingface.co/datasets/MedOtter/STS-3D-Tooth
+
+Changes by Molaris contributors, 2026, include cropping, orientation,
+masking, added noise, quantization, estimated tooth numbers and rendering.
+The tooth masks are estimates produced using the UniversalLab tooth model,
+then filtered and transformed to this crop. The model and original file
+are not included. No endorsement by the authors is implied.
+
+Preserve the source credit, license link and a description of any further
+changes. Keep the example separate from clinical data. The software source
+in this folder uses the MIT OR Apache-2.0 terms in the repository root.

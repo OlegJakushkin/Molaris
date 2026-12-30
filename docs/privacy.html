@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="The desktop viewer reads scans locally. Opening a file, calculating a mesh or using the bundled 4× model needs no account or upload. A saved result can still reveal sensitive anato">
+<meta name="referrer" content="no-referrer">
+<title>Privacy and files · Molaris Manual</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/manual.css">
+<script defer src="assets/search-index.js"></script>
+<script defer src="assets/manual.js"></script>
+</head>
+<body data-page="privacy">
+<a href="#article" class="skip">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg class="ic menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<a class="brand" href="index.html"><img width="32" height="32" src="assets/mark.svg" alt=""><strong>Molaris</strong><span>Manual</span></a>
+<nav class="tabs" aria-label="Topics"><a class="active" href="index.html"><svg class="ic book" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg> Manual</a><a class="" href="build.html"><svg class="ic code" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5m8 0 5-5-5-5m-2-3-4 16"/></svg> Developers</a></nav>
+<div class="right">
+<button id="find" aria-label="Search the manual" aria-keyshortcuts="/ Control+K Meta+K"><svg class="ic search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0zm-2.2 5.8L22 22"/></svg><span>Search the manual</span><kbd>/</kbd></button>
+<button id="theme" aria-label="Change theme" title="Change theme"><svg class="ic sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg><svg class="ic moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9.4 9.4 0 0 1 10 3 9.4 9.4 0 1 0 21 14Z"/></svg><svg class="ic system" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h20v13H2ZM12 17v4m-4 0h8"/></svg></button>
+<a class="github" rel="noreferrer" href="https://github.com/OlegJakushkin/Molaris" aria-label="Molaris on GitHub"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.25.8-.57v-2.28c-3.25.7-3.94-1.37-3.94-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.75 1.28 3.42.98.11-.76.41-1.28.75-1.57-2.6-.3-5.33-1.3-5.33-5.8 0-1.28.46-2.33 1.2-3.15-.12-.3-.52-1.49.12-3.1 0 0 .98-.32 3.22 1.2a11.22 11.22 0 0 1 5.87 0c2.23-1.52 3.21-1.2 3.21-1.2.64 1.61.24 2.8.12 3.1a4.54 4.54 0 0 1 1.2 3.15c0 4.5-2.74 5.5-5.35 5.8.43.36.8 1.07.8 2.17v3.29c0 .32.2.68.8.56A11.7 11.7 0 0 0 12 .6Z"/></svg><span>GitHub</span></a>
+</div>
+</div></header>
+<div class="veil" hidden></div>
+<div class="layout">
+<aside id="chapters">
+<div class="chapters-inner">
+<div class="mobile-title"><span>Contents</span><button id="closemenu" aria-label="Close navigation"><svg class="ic close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<nav aria-label="Manual chapters"><h3>Getting started</h3><a href="index.html">Introduction</a><a href="install.html">Install on Windows</a><a href="demo.html">Try the real scan</a><h3>Viewing scans</h3><a href="open.html">Open a scan or model</a><a href="navigation.html">Navigate and measure</a><a href="panorama.html">Curved panorama</a><h3>Teeth and surfaces</h3><a href="numbering.html">Tooth numbering</a><a href="regions.html">Contacts and regions</a><a href="segments.html">Edit segments</a><a href="meshes.html">Tooth meshes</a><a href="detail.html">4× dental detail</a><h3>Reference</h3><a href="privacy.html" aria-current="page">Privacy and files</a><a href="shortcuts.html">Keyboard shortcuts</a><a href="help.html">Troubleshooting</a><h3>Development</h3><a href="build.html">Build from source</a><a href="worker.html">Optional tooth model</a><a href="formats.html">CLI and formats</a><a href="credits.html">Sources and licenses</a></nav>
+<div class="sidefoot"><a href="https://github.com/OlegJakushkin/Molaris/releases/latest" rel="noreferrer"><svg class="ic download" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Windows download <svg class="ic external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a><p>Version 0.3.0</p></div>
+</div></aside>
+<main id="article">
+<div class="crumb"><a href="index.html">Molaris</a><svg class="ic chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Reference</span></div>
+<h1>Privacy and files</h1>
+<article><p>The desktop viewer reads scans locally. Opening a file, calculating a mesh or using the bundled 4× model needs no account or upload. A saved result can still reveal sensitive anatomy.</p>
+<h2 id="where-data-goes">Where data goes<a class="anchor" href="#where-data-goes" aria-label="Link to Where data goes">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original study</td>
+<td>Source files read by the viewer. Keep these intact.</td>
+</tr>
+<tr>
+<td>Molaris/cache</td>
+<td>Compressed masks derived by the optional tooth worker. Their names come from a hash of the series, geometry, crop and voxels.</td>
+</tr>
+<tr>
+<td>Molaris/runtime</td>
+<td>Optional program, model and checksum installed by the operator. Keep this directory trusted.</td>
+</tr>
+<tr>
+<td>Molaris/Review</td>
+<td>Optional local, scan-specific report companion. It may include sensitive clinical notes.</td>
+</tr>
+<tr>
+<td>Chosen export folder</td>
+<td>Workspaces, screenshots, label maps, surfaces, estimates and measurements saved explicitly.</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the portable build the <strong>Molaris</strong> directory is next to the executable. For a Cargo build in a checkout named Molaris, the package root serves as that directory. To discard the derived cache, close the viewer and remove the relevant cache file. Keep the original scan and any wanted edits.</p>
+<h2 id="save-and-reopen">Save and reopen<a class="anchor" href="#save-and-reopen" aria-label="Link to Save and reopen">#</a></h2>
+<p>Press <strong>Ctrl + S</strong> to write a .molaris workspace. It stores view settings, the arch, manual labels and measurements. Open the same original series and use <strong>Ctrl + L</strong> to restore the file. A workspace is separate from the scan. Export a tooth map separately if you need to preserve a particular prediction.</p>
+<h2 id="pick-an-export">Pick an export<a class="anchor" href="#pick-an-export" aria-label="Link to Pick an export">#</a></h2>
+<ul>
+<li><strong>Entire scan</strong> writes source intensity values and geometry in a NIfTI volume. <strong>All FDI suggestions</strong> and <strong>Manual label map</strong> write different label conventions.</li>
+<li><strong>Measurements</strong> and <strong>Tooth review</strong> write CSV tables. Inspect uncertain labels and skipped regions alongside the images.</li>
+<li><strong>Capture</strong> writes a PNG of the application. <strong>Save estimate</strong> in the comparison view creates a separate 4× NIfTI volume.</li>
+<li><strong>STL</strong>, <strong>OBJ</strong> and <strong>PLY</strong> preserve geometry. Use PLY when vertex color matters.</li>
+</ul>
+<h2 id="share-carefully">Share carefully<a class="anchor" href="#share-carefully" aria-label="Link to Share carefully">#</a></h2>
+<blockquote>
+<p><strong>A cropped image may still identify someone.</strong> A screen capture can contain burned-in text or report text. Teeth, jaw geometry, notes and caches can also identify a study. Removing names or adding noise alone is insufficient.</p>
+</blockquote>
+<p>Use the public demo for bug reports and tutorials. Keep clinical material out of repositories, synchronized folders and issue attachments unless you have a suitable review and authorization process.</p>
+<h2 id="this-manual">This manual<a class="anchor" href="#this-manual" aria-label="Link to This manual">#</a></h2>
+<p>Search runs in the browser. A local setting remembers your theme where storage is available. The manual loads no analytics or third-party fonts. You can open the extracted <strong>docs/index.html</strong> offline. Clicking a link to an external reference or GitHub opens that site under its own privacy terms.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation"><a href="detail.html"><small><svg class="ic back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>Previous</small><strong>4× dental detail</strong></a><a href="shortcuts.html"><small><svg class="ic arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 14 0m-6-6 6 6-6 6"/></svg>Next</small><strong>Keyboard shortcuts</strong></a></nav>
+<footer><span>Molaris · v0.3.0</span><a href="credits.html">Sources and licenses</a></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2><svg class="ic toc" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/></svg> On this page</h2><a href="#where-data-goes">Where data goes</a><a href="#save-and-reopen">Save and reopen</a><a href="#pick-an-export">Pick an export</a><a href="#share-carefully">Share carefully</a><a href="#this-manual">This manual</a><div class="toc-more"><a href="https://github.com/OlegJakushkin/Molaris/tree/main/manual" rel="noreferrer">Page source <svg class="ic external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a></div></nav>
+</div>
+<dialog id="search"><form method="dialog"><div class="input"><svg class="ic search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0zm-2.2 5.8L22 22"/></svg><input type="search" id="query" aria-label="Search chapters" placeholder="Search chapters or shortcuts…" autocomplete="off" spellcheck="false" autofocus><button aria-label="Close search"><kbd>Esc</kbd></button></div></form>
+<div id="matches" aria-live="polite"></div><div class="tips"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>Enter</kbd> Open <span>Search stays on this device</span></div></dialog>
+<dialog id="photo"><form method="dialog"><button aria-label="Close screenshot"><svg class="ic close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form><img alt=""><p></p></dialog>
+</body></html>

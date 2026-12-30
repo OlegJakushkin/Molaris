@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Molaris">
+<defs><linearGradient id="field" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#0f7170"/><stop offset="1" stop-color="#042639"/></linearGradient>
+<linearGradient id="shell" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#fffff5"/><stop offset="1" stop-color="#97f7dd"/></linearGradient></defs>
+<rect x="2" y="2" width="124" height="124" rx="30" fill="url(#field)"/>
+<path d="M64 23C36 9 19 28 27 53C34 75 33 95 44 106C56 118 53 75 64 75C75 75 72 118 84 106C95 95 94 75 101 53C109 28 92 9 64 23Z" fill="url(#shell)"/>
+<path id="orbit" d="M15 77C27 86 82 70 110 46" fill="none" stroke="#05444f" stroke-width="14" stroke-linecap="round"/>
+<path d="M15 77C27 86 82 70 110 46" fill="none" stroke="#2ed5b9" stroke-width="6" stroke-linecap="round"/>
+<circle r="9" cx="99" cy="54.5" fill="#ff9b55" stroke="#05444f" stroke-width="3.5"/>
+</svg>

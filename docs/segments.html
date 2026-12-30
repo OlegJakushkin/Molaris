@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A segment is a set of voxels with a name and color. It can hold a manually traced boundary, a range of intensities, or an editable copy of an estimated region.">
+<meta name="referrer" content="no-referrer">
+<title>Edit segments · Molaris Manual</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/manual.css">
+<script defer src="assets/search-index.js"></script>
+<script defer src="assets/manual.js"></script>
+</head>
+<body data-page="segments">
+<a href="#article" class="skip">Skip to content</a>
+<header><div class="bar">
+<button id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Toggle navigation"><svg class="ic menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<a class="brand" href="index.html"><img width="32" height="32" src="assets/mark.svg" alt=""><strong>Molaris</strong><span>Manual</span></a>
+<nav class="tabs" aria-label="Topics"><a class="active" href="index.html"><svg class="ic book" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg> Manual</a><a class="" href="build.html"><svg class="ic code" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5m8 0 5-5-5-5m-2-3-4 16"/></svg> Developers</a></nav>
+<div class="right">
+<button id="find" aria-label="Search the manual" aria-keyshortcuts="/ Control+K Meta+K"><svg class="ic search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0zm-2.2 5.8L22 22"/></svg><span>Search the manual</span><kbd>/</kbd></button>
+<button id="theme" aria-label="Change theme" title="Change theme"><svg class="ic sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg><svg class="ic moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9.4 9.4 0 0 1 10 3 9.4 9.4 0 1 0 21 14Z"/></svg><svg class="ic system" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h20v13H2ZM12 17v4m-4 0h8"/></svg></button>
+<a class="github" rel="noreferrer" href="https://github.com/OlegJakushkin/Molaris" aria-label="Molaris on GitHub"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.25.8-.57v-2.28c-3.25.7-3.94-1.37-3.94-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.75 1.28 3.42.98.11-.76.41-1.28.75-1.57-2.6-.3-5.33-1.3-5.33-5.8 0-1.28.46-2.33 1.2-3.15-.12-.3-.52-1.49.12-3.1 0 0 .98-.32 3.22 1.2a11.22 11.22 0 0 1 5.87 0c2.23-1.52 3.21-1.2 3.21-1.2.64 1.61.24 2.8.12 3.1a4.54 4.54 0 0 1 1.2 3.15c0 4.5-2.74 5.5-5.35 5.8.43.36.8 1.07.8 2.17v3.29c0 .32.2.68.8.56A11.7 11.7 0 0 0 12 .6Z"/></svg><span>GitHub</span></a>
+</div>
+</div></header>
+<div class="veil" hidden></div>
+<div class="layout">
+<aside id="chapters">
+<div class="chapters-inner">
+<div class="mobile-title"><span>Contents</span><button id="closemenu" aria-label="Close navigation"><svg class="ic close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<nav aria-label="Manual chapters"><h3>Getting started</h3><a href="index.html">Introduction</a><a href="install.html">Install on Windows</a><a href="demo.html">Try the real scan</a><h3>Viewing scans</h3><a href="open.html">Open a scan or model</a><a href="navigation.html">Navigate and measure</a><a href="panorama.html">Curved panorama</a><h3>Teeth and surfaces</h3><a href="numbering.html">Tooth numbering</a><a href="regions.html">Contacts and regions</a><a href="segments.html" aria-current="page">Edit segments</a><a href="meshes.html">Tooth meshes</a><a href="detail.html">4× dental detail</a><h3>Reference</h3><a href="privacy.html">Privacy and files</a><a href="shortcuts.html">Keyboard shortcuts</a><a href="help.html">Troubleshooting</a><h3>Development</h3><a href="build.html">Build from source</a><a href="worker.html">Optional tooth model</a><a href="formats.html">CLI and formats</a><a href="credits.html">Sources and licenses</a></nav>
+<div class="sidefoot"><a href="https://github.com/OlegJakushkin/Molaris/releases/latest" rel="noreferrer"><svg class="ic download" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Windows download <svg class="ic external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a><p>Version 0.3.0</p></div>
+</div></aside>
+<main id="article">
+<div class="crumb"><a href="index.html">Molaris</a><svg class="ic chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Teeth and surfaces</span></div>
+<h1>Edit segments</h1>
+<article><p>A segment is a set of voxels with a name and color. It can hold a manually traced boundary, a range of intensities, or an editable copy of an estimated region.</p>
+<h2 id="start-a-selection">Start a selection<a class="anchor" href="#start-a-selection" aria-label="Link to Start a selection">#</a></h2>
+<p>In <strong>Overview</strong>, use the <strong>Segments</strong> tab. Select an active label. Choose <strong>Paint</strong> to add pixels on the current slice or <strong>Erase</strong> to remove them. Change the physical brush radius before tracing a narrow feature.</p>
+<p>If you already have a tooth map, select a tooth and choose <strong>Edit a copy</strong>. <strong>More regions and editable copies → Copy visible to Segments</strong> copies the visible labels. Use <strong>Edit 3D region</strong> for a smaller <a href="regions.html">contact or seed selection</a>. Copies preserve occupied manual labels.</p>
+<h2 id="use-intensity-limits">Use intensity limits<a class="anchor" href="#use-intensity-limits" aria-label="Link to Use intensity limits">#</a></h2>
+<p>Set <strong>Minimum</strong> and <strong>Maximum</strong>. Turn on <strong>Preview range in slices</strong> to inspect what falls inside the range. Restrict the clip box before selecting a dense object next to another tooth.</p>
+<ul>
+<li><strong>Grow</strong> starts at a point and searches the connected region within the chosen range and radius.</li>
+<li><strong>Add range to segment</strong> takes unlabelled voxels meeting the limits inside the clip box, including disconnected pieces.</li>
+</ul>
+<p>Scanner values and artifacts vary. There is no universal threshold for enamel, dentin or decay. Confirm the result across all three planes.</p>
+<h2 id="check-the-boundaries">Check the boundaries<a class="anchor" href="#check-the-boundaries" aria-label="Link to Check the boundaries">#</a></h2>
+<p>Use <strong>Show labels</strong> and <strong>Overlay</strong> to reveal the underlying scan. <strong>Isolate labels in 3D</strong> shows selected objects without the surrounding density rendering. The volume in the segment list is voxel count times voxel volume. Its precision depends on the source resolution and the boundary choice.</p>
+<h2 id="save-a-copy">Save a copy<a class="anchor" href="#save-a-copy" aria-label="Link to Save a copy">#</a></h2>
+<p>Use <strong>Ctrl + Z</strong> or <strong>Ctrl + Y</strong> to step through edits. <strong>Ctrl + S</strong> saves a workspace. Use <strong>Export → Manual label map</strong> for a NIfTI mask or <strong>Active manual segment</strong> for an STL surface. Keep the matching scan with your workspace.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation"><a href="regions.html"><small><svg class="ic back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>Previous</small><strong>Contacts and regions</strong></a><a href="meshes.html"><small><svg class="ic arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 14 0m-6-6 6 6-6 6"/></svg>Next</small><strong>Tooth meshes</strong></a></nav>
+<footer><span>Molaris · v0.3.0</span><a href="credits.html">Sources and licenses</a></footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2><svg class="ic toc" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/></svg> On this page</h2><a href="#start-a-selection">Start a selection</a><a href="#use-intensity-limits">Use intensity limits</a><a href="#check-the-boundaries">Check the boundaries</a><a href="#save-a-copy">Save a copy</a><div class="toc-more"><a href="https://github.com/OlegJakushkin/Molaris/tree/main/manual" rel="noreferrer">Page source <svg class="ic external" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 18 6M7 6h11v11"/></svg></a></div></nav>
+</div>
+<dialog id="search"><form method="dialog"><div class="input"><svg class="ic search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0zm-2.2 5.8L22 22"/></svg><input type="search" id="query" aria-label="Search chapters" placeholder="Search chapters or shortcuts…" autocomplete="off" spellcheck="false" autofocus><button aria-label="Close search"><kbd>Esc</kbd></button></div></form>
+<div id="matches" aria-live="polite"></div><div class="tips"><kbd>↑</kbd><kbd>↓</kbd> Select <kbd>Enter</kbd> Open <span>Search stays on this device</span></div></dialog>
+<dialog id="photo"><form method="dialog"><button aria-label="Close screenshot"><svg class="ic close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form><img alt=""><p></p></dialog>
+</body></html>
