@@ -21,6 +21,14 @@ Choose **Try demo** on the start screen or run the command below. The status bar
 
 %%contact The contact guide marks the side toward 25. It has a fixed thickness and cannot show how deep a defect extends.
 
+## Compare the signal at a contact
+
+Select **Low signal** under **To 25**. Choose **P10**, then **P25**. More cells qualify as the threshold increases. **Find on section** moves to the chosen area. Pick **Mesh region** for the internal samples or **Mesh tooth** for a projection onto the exterior.
+
+%%signal Violet marks lower values relative to nearby layers of this crown. The region can change with the threshold even when the scan stays the same.
+
+Read [how the comparison works](regions.html#compare-local-signal) before interpreting the numbers. A similar pattern can appear in ordinary anatomy or beside very bright material.
+
 ## Compare the same place
 
 Click a point on an original slice and press **4**. The two panes show the source data and the estimated finer grid. Change the left pane to **Trilinear** to compare ordinary interpolation. Press **Esc** to return.

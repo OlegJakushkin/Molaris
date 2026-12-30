@@ -412,6 +412,12 @@ impl Study {
                 if let Some(nn) = self.teeth.reformat.sidebar(ui, &self.v, data, self.teeth.selected) {
                     jump = Some((nn, None));
                 }
+                if std::mem::take(&mut self.teeth.reformat.mesh_selection) && let Some(region)=self.teeth.reformat.zone(){
+                    match crate::meshing::Job::selection(region){
+                        Ok(job)=>self.action=Some(super::Action::Mesh(Box::new(job))),
+                        Err(e)=>self.error=Some(e.to_string()),
+                    }
+                }
                 if let Some(t) = selected {
                     if let Some((lo, hi)) = dental::shedding_years(t.number) {
                         ui.label(RichText::new(format!("Typical shedding  {lo}–{hi} years  ·  AAPD")).size(13.).color(CORONAL)).on_hover_text(
@@ -736,7 +742,7 @@ impl Study {
         if number > 0 {
             badge(p, r.left_top() + vec2(42., 19.), &format!("FDI {number}"), if number > 50 { CORONAL } else { ACCENT });
         }
-        if !self.teeth.markers {
+        if !self.teeth.markers || (self.teeth.overlay && self.teeth.reformat.zone().is_some()) {
             return;
         }
         for (i, f) in data.flags.iter().enumerate() {

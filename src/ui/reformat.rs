@@ -4,6 +4,7 @@ use crate::{
     dental::{
         Review,
         contact::{Contact, Direction},
+        contrast::{Contrast, LEVELS, VIOLET},
         report::{Section, Sketch},
         zone::{Zone, tint},
     },
@@ -18,6 +19,7 @@ enum Highlight {
     #[default]
     Off,
     Contact(usize),
+    Rank(usize, usize),
     Sketch,
     Seed,
 }
@@ -38,6 +40,9 @@ pub(super) struct Inspector {
     pub guide: bool,
     highlight: Highlight,
     sites: Vec<Zone>,
+    contrast: Option<(usize, Result<Contrast, String>)>,
+    focus: Option<UVec3>,
+    pub mesh_selection: bool,
     sketch: Option<Sketch>,
     seed: Option<UVec3>,
     extraction: Option<Zone>,
@@ -68,8 +73,7 @@ impl Inspector {
         let contacts = if r.verify_side { vec![] } else { Contact::for_tooth(v.grid, r, n) };
         let mut sites = contacts.iter().filter_map(|&c| Zone::contact(v.grid, r, n, c)).collect::<Vec<_>>();
         if let Some(item) = item {
-            sites.retain(|z| item.sites.iter().any(|s| Some(s.toward) == z.toward));
-            sites.sort_by_key(|z| item.sites.iter().position(|s| Some(s.toward) == z.toward));
+            sites.sort_by_key(|z| item.sites.iter().position(|s| Some(s.toward) == z.toward).unwrap_or(usize::MAX));
         }
         Self {
             tooth: n,
@@ -78,7 +82,11 @@ impl Inspector {
             sketch: item.and_then(|i| i.sketch.clone()),
             tolerance: 310.,
             radius: 2.,
-            highlight: if !flag && sections.is_some() && !sites.is_empty() { Highlight::Contact(0) } else { Highlight::Off },
+            highlight: if !flag && item.is_some_and(|i| sites.first().is_some_and(|z| i.sites.iter().any(|s| Some(s.toward) == z.toward))) {
+                Highlight::Contact(0)
+            } else {
+                Highlight::Off
+            },
             sites,
             slot: usize::from(sections.is_some() && !flag),
             ..Self::default()
@@ -103,6 +111,7 @@ impl Inspector {
         self.steps as f32 * 0.3 + if self.highlight == Highlight::Sketch { self.sketch.as_ref().map_or(0., |s| s.offset) } else { 0. }
     }
     fn home(&mut self) {
+        self.focus = None;
         self.steps = 0;
         self.pointer = None;
         self.scroll = 0.;
@@ -303,6 +312,9 @@ impl Study {
                 }
                 state.axis = i;
                 state.home();
+                if matches!(state.highlight, Highlight::Rank(_, _)) {
+                    state.focus_selection();
+                }
                 changed = true;
             }
             if state.axis == i || hit.hovered() {
@@ -348,6 +360,8 @@ impl Study {
             if state.steps == 0 { "User drawing · 2D" } else { "Off drawing plane" }
         } else if state.highlight == Highlight::Seed {
             "Seed selection"
+        } else if matches!(state.highlight, Highlight::Rank(_, _)) {
+            "Lower signal · native"
         } else if state.zone().is_some() {
             "Contact locator"
         } else if state.guide {
@@ -421,7 +435,7 @@ impl Study {
             p.circle_stroke(pos, 5., Stroke::new(3., BG));
             p.circle_stroke(pos, 5., Stroke::new(1.4, ACCENT));
         }
-        if changed && let Some(at) = state.at(self.v.grid, x, y) {
+        if let Some(at) = state.focus.take().or_else(|| changed.then(|| state.at(self.v.grid, x, y)).flatten()) {
             self.pos = at;
             if state.highlight == Highlight::Seed
                 && (hit.clicked() || hit.dragged())
@@ -445,6 +459,7 @@ impl Inspector {
         }
         match self.highlight {
             Highlight::Contact(i) => self.sites.get(i),
+            Highlight::Rank(i, k) => self.contrast.as_ref().filter(|(id, _)| *id == i)?.1.as_ref().ok()?.selections.get(k)?.as_ref(),
             Highlight::Seed => self.extraction.as_ref(),
             _ => None,
         }
@@ -457,6 +472,37 @@ impl Inspector {
             self.slot = i + 1 + usize::from(self.sections.is_some());
         }
         self.home();
+    }
+    pub fn use_contrast(&mut self, v: &Volume, r: &Review, cut: u8) {
+        let (Highlight::Contact(i) | Highlight::Rank(i, _)) = self.highlight else { return };
+        let Some(k) = LEVELS.iter().position(|&q| q == cut) else {
+            self.highlight = Highlight::Off;
+            return;
+        };
+        if self.contrast.as_ref().is_none_or(|(q, _)| *q != i) {
+            let Some(band) = self.sites.get(i) else { return };
+            self.contrast = Some((i, Contrast::measure(v, r, band).map_err(|e| e.to_string())));
+        }
+        self.highlight = Highlight::Rank(i, k);
+        self.focus_selection();
+    }
+    fn focus_selection(&mut self) {
+        let Some(zone) = self.zone() else { return };
+        let g = zone.grid;
+        let (origin, normal) = if let Some(sec) = self.plane() {
+            let origin = sec.at(g, 0.5, 0.5, 0.);
+            (origin, (sec.at(g, 0.5, 0.5, 1.) - origin) * g.spacing)
+        } else if let Some(c) = self.contact() {
+            (c.origin, c.axes(self.dir())[2] * g.spacing)
+        } else {
+            return;
+        };
+        let center = zone.centre();
+        let d = ((center.as_vec3() - origin) * g.spacing).dot(normal.normalize_or_zero());
+        self.steps = (d / 0.3).round().clamp(-24., 24.) as i32;
+        self.pointer = None;
+        self.focus = Some(center);
+        self.drawn = None;
     }
     pub fn show_sketch(&mut self) {
         if self.sketch.is_some() && self.sections.is_some() {
@@ -490,7 +536,8 @@ impl Inspector {
         if self.sketch.is_some() {
             labels.push(("Sketch".to_owned(), Highlight::Sketch));
         }
-        let active = labels.iter().position(|v| v.1 == self.highlight).unwrap_or(0);
+        let tab = if let Highlight::Rank(i, _) = self.highlight { Highlight::Contact(i) } else { self.highlight };
+        let active = labels.iter().position(|v| v.1 == tab).unwrap_or(0);
         let names = labels.iter().map(|v| v.0.as_str()).collect::<Vec<_>>();
         if let Some(k) = select_row(ui, &names, active) {
             if labels[k].1 == Highlight::Sketch {
@@ -500,10 +547,24 @@ impl Inspector {
                     self.home();
                     self.drawn = None;
                 }
+                if matches!(self.highlight, Highlight::Rank(_, _)) && tab != labels[k].1 {
+                    self.home();
+                }
                 self.highlight = labels[k].1;
                 if self.highlight == Highlight::Seed {
                     self.pointer = None;
                 }
+            }
+        }
+        if let Highlight::Contact(i) | Highlight::Rank(i, _) = self.highlight {
+            let ranked = matches!(self.highlight, Highlight::Rank(_, _));
+            match select_row(ui, &["Surface guide", "Low signal"], usize::from(ranked)) {
+                Some(0) => {
+                    self.highlight = Highlight::Contact(i);
+                    self.home();
+                }
+                Some(1) => self.use_contrast(v, r, 15),
+                _ => {}
             }
         }
         match self.highlight {
@@ -518,6 +579,37 @@ impl Inspector {
                             .size(12.5)
                             .color(Color32::from_rgb(a, b, c)),
                     );
+                }
+            }
+            Highlight::Rank(i, k) => {
+                if let Some((_, res)) = &self.contrast {
+                    match res {
+                        Ok(data) => {
+                            let counts = data.counts();
+                            ui.label(RichText::new("Reference percentile · voxel count").size(12.5).color(DIM))
+                                .on_hover_text("Compares acquired intensity to the same crown at a similar height and mask layer. Counts depend on threshold and segmentation. No clinical probability is computed.");
+                            let names = std::array::from_fn::<_, 4, _>(|j| format!("P{}·{}", LEVELS[j], counts[j]));
+                            if let Some(j) = select_row(ui, &names.each_ref().map(String::as_str), k) {
+                                self.highlight = Highlight::Rank(i, j);
+                            }
+                            let (a, b, c) = (VIOLET[0], VIOLET[1], VIOLET[2]);
+                            let caption = if self.zone().is_some() {
+                                "Violet shows lower signal. Normal anatomy and artifacts can look the same."
+                            } else {
+                                "No connected group at this cutoff. This cannot exclude decay."
+                            };
+                            ui.label(RichText::new(caption).size(12.5).color(Color32::from_rgb(a, b, c)));
+                            if data.dense {
+                                ui.label(RichText::new("Bright material nearby can distort this comparison.").size(12.5).color(ALERT));
+                            }
+                            if self.zone().is_some() && ui.small_button("Find on section").clicked() {
+                                self.focus_selection();
+                            }
+                        }
+                        Err(e) => {
+                            ui.label(RichText::new(e).size(12.5).color(ALERT));
+                        }
+                    }
                 }
             }
             Highlight::Seed => {
@@ -543,13 +635,22 @@ impl Inspector {
             }
         }
         let enabled = self.zone().is_some();
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             if ui
                 .add_enabled(enabled, egui::Button::new("Edit 3D region"))
                 .on_hover_text("Copy the native selection into Segments to edit, save or export. Existing labels are protected.")
                 .clicked()
             {
                 self.export_selection = true;
+            }
+            if matches!(self.highlight, Highlight::Rank(_, _) | Highlight::Seed)
+                && enabled
+                && ui
+                    .button("Mesh region")
+                    .on_hover_text("Extract the internal samples in patient coordinates. Use Mesh tooth for a surface preview.")
+                    .clicked()
+            {
+                self.mesh_selection = true;
             }
             if ui.button("4× compare").on_hover_text("Compare an estimated 3D crop with native voxels at the crosshair").clicked() {
                 self.want_detail = true;

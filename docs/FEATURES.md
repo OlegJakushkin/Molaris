@@ -28,6 +28,7 @@ Molaris 0.3 opens a local dental CT from its original folder, links slice and 3D
 | R1 | 2 | Oblique sections through adjacent teeth and optional registered report planes | Bind sections to matching native data and reject inconsistent coordinates |
 | R2 | 1 | Contact bands, six-connected seed regions and editable voxel sets behind automatic cues | Check source-grid membership, neighbour exclusion, protected labels, undo and redo |
 | R3 | 2 | Import existing NIfTI FDI maps | Round-trip plain and compressed exports, reject invalid IDs and coordinate shifts |
+| R4 | 1 | Compare signal in the contact band with other crown samples, extract the native region and project it onto a tooth | Check shell membership, threshold sensitivity, constant-signal controls, mesh coordinates and overlapping selections |
 | N1 | 2 | Offline learned 4× display estimate with source comparison | Match a reference model, preserve voxel averages and the physical crop, run held-out simulated degradation tests |
 | Q2 | 2 | Public example with real CBCT structure, artificial noise and explicit provenance | Build without private data, inspect every capture and retain an independent analytic fixture for tests |
 | Q3 | 2 | Offline, searchable manual and public release | Check all static links and FDI chart behaviour, verify the downloadable archive |

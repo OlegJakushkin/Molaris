@@ -24,6 +24,12 @@ If you enable a contact guide or seed before meshing one tooth, the visible sele
 
 Choose **Build mesh** to apply the settings. Use **Raw** to compare against the unsmoothed extraction. The details panel reports source and preview face counts, closed shells and volume change. Simplifying and smoothing may move edges. Subdivision adds samples to the surface, with no increase in scan resolution.
 
+## Internal regions and projections
+
+Choose **Low signal** for a [contact](regions.html#compare-local-signal) and select a reference percentile. **Mesh tooth** shows a violet footprint of the selected cells on the exterior using the shortest paths to the mask boundary. The footprint does not show depth. **Mesh region** opens the internal selection on its own, initially without smoothing or subdivision. Both exports use the original patient coordinates. The projection is only a visual aid.
+
+%%projection The violet patch on the public example shows where lower-signal cells project onto the surface. Its extent depends on the reference percentile and the estimated mask.
+
 ## Save a surface
 
 Choose **PLY** for vertex color, **OBJ** for a general mesh workflow or **STL** for geometry. Reopen the exported file to check orientation, scale and detail. Exported scan surfaces use patient LPS coordinates in millimetres. STL has no embedded unit field.

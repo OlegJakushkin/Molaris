@@ -53,6 +53,7 @@ pub struct Job {
     pub mask: Arc<Vec<u8>>,
     pub regions: Vec<Region>,
     pub overlay: Option<crate::dental::zone::Zone>,
+    pub selection_label: Option<String>,
     pub options: Options,
 }
 impl Job {
@@ -68,7 +69,24 @@ impl Job {
             .collect();
         ensure!(!regions.is_empty(), "Select a tooth or show a group of teeth.");
         let options = if regions.len() > 1 { Options::GROUP } else { Options::default() };
-        Ok(Self { grid, mask: r.layers.mask.clone(), regions, overlay: None, options })
+        Ok(Self { grid, mask: r.layers.mask.clone(), regions, overlay: None, selection_label: None, options })
+    }
+    /// Mesh an extracted native selection in its original LPS frame. This uses
+    /// the actual internal samples, never the projected tooth-surface colors.
+    pub fn selection(zone: &dental::zone::Zone) -> Result<Self> {
+        ensure!(zone.bounds.valid(zone.grid) && !zone.samples.is_empty(), "Empty or invalid region");
+        let size = zone.bounds.size();
+        ensure!(size.as_u64vec3().element_product() <= 4_194_304, "Region too large");
+        let grid = Grid { size, origin: zone.grid.lps(zone.bounds.lo.as_vec3()), ..zone.grid };
+        let mut mask = vec![0; grid.len_voxels()];
+        for &i in &zone.samples {
+            ensure!(i < zone.grid.len_voxels(), "Invalid region index");
+            let p = zone.grid.voxel(i);
+            ensure!(zone.bounds.contains(p), "Invalid region bounds");
+            mask[grid.index(p - zone.bounds.lo)] = 1;
+        }
+        let region = Region { id: 1, fdi: 0, bounds: Bounds::all(grid), color: zone.rgb };
+        Ok(Self { grid, mask: Arc::new(mask), regions: vec![region], overlay: None, selection_label: Some(zone.title.clone()), options: Options::RAW })
     }
     /// Crop to the selected hand-edited region before meshing. Keep the mask immutable.
     pub fn manual(grid: Grid, layers: &crate::segments::Segments) -> Result<Self> {
@@ -82,9 +100,12 @@ impl Job {
             bounds.include(point);
         }
         let region = Region { id, fdi: 0, bounds, color: label.rgb };
-        Ok(Self { grid, mask: layers.mask.clone(), regions: vec![region], overlay: None, options: Options::default() })
+        Ok(Self { grid, mask: layers.mask.clone(), regions: vec![region], overlay: None, selection_label: None, options: Options::default() })
     }
     pub fn title(&self) -> String {
+        if self.selection_label.is_some() {
+            return "Extracted region".to_owned();
+        }
         match self.regions.as_slice() {
             [r] if r.fdi > 0 => format!("FDI {} · {}", r.fdi, dental::generation(r.fdi)),
             [r] => format!("Segment {}", r.id),
@@ -574,6 +595,7 @@ mod tests {
             grid: g,
             mask: Arc::new(data),
             overlay: None,
+            selection_label: None,
             regions: vec![Region { id: 33, fdi: 55, bounds: Bounds::all(g), color: [255, 147, 96] }],
             options: Options::default(),
         }

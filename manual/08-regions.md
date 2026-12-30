@@ -1,6 +1,6 @@
 Teeth and surfaces | Contacts and regions
 
-Use a contact to find a side of a crown. Use a seed or an automatic flag to select actual voxels. Each overlay answers a different question.
+Use a contact to find a side of a crown. Compare intensity within that band, choose a seed or inspect the voxels supporting an automatic flag. Each overlay answers a different question.
 
 %%contact Select a tooth and a neighbour, then switch between the along-arch, cross and axial sections.
 
@@ -10,12 +10,26 @@ Select a tooth, choose a pair such as **25–26**, then choose **To 25**. The gu
 
 A contact guide uses the outer 1.2 mm of the estimated tooth inside a fixed, curved area. Its orange color and thickness are display choices. A separately registered report can label a restoration in turquoise. The guide itself makes no claim about decay, existing fillings or the extent of tissue loss.
 
+## Compare local signal
+
+Choose **Low signal** below a selected contact. The four buttons show a reference percentile and the count of qualifying voxels. **P15** selects samples darker than the local 15th percentile. The number after the dot counts selected source cells. It does not give a percentage or a diagnosis.
+
+1. Compare **P10** with **P25**. A larger selection shows sensitivity to the cutoff. Choose **Find on section** to centre the selection. Scroll through neighbouring slices.
+2. The oblique view and linked slices mark selected cells in violet. Switch off **Color overlay on slices** for a grayscale comparison. **Off** above the guide controls hides the selection.
+3. Select **Edit 3D region** for an editable mask. **Mesh region** builds the internal shape in the original coordinate system. **Mesh tooth** colors the exterior by tracing the shortest paths out from the selection. Use PLY to keep vertex colors.
+
+%%signal The same public demo contact with the lower-signal filter enabled. Here the selected values and the tooth border depend on the starting mask.
+
+The [filter](@repo/blob/main/src/dental/contrast.rs) excludes the outermost layer. It compares layers two through four within the contact with the same layers of the surrounding crown, within 0.65 mm in the slice direction. A layer counts face-connected steps to the outside of the mask. The comparison uses at least 32 reference cells per group. Only groups of five or more connected lower-valued cells crossing at least two slices are displayed. These are engineering choices.
+
+A nearly uniform study can produce an empty selection. Low values can arise from normal structures, motion, streaks or errors in the estimated boundary. A bright restoration can affect the comparison. Missing tissue can lie outside the tooth mask. Neither the presence nor the absence of a violet region establishes disease. All calculations use acquired voxels. See [exporting the comparison](formats.html#signal-comparison-exports) for reproducible masks and values.
+
 ## Extract a connected region
 
 1. Choose **Seed** and click inside the selected tooth on the oblique section.
 2. Adjust **Signal tolerance** to accept values closer to or farther from the clicked value. Reduce **Search radius** to avoid growing across much of the crown.
 3. Step through neighbouring sections. The purple region follows connected source voxels in the selected tooth. Change the seed and check whether the result is stable.
-4. Choose **Edit 3D region** to create a manual segment or **Mesh tooth** to color the part touching its surface.
+4. Choose **Edit 3D region** to create a manual segment or **Mesh region** to extract the selection. **Mesh tooth** colors the part touching its surface.
 
 The grow tool visits six face-connected neighbours at a time. A point outside the selected label is refused. The tooth mask can exclude missing tissue. A region inside a crown may capture normal pulp or an artifact and may never reach the mesh surface.
 

@@ -176,8 +176,8 @@ impl View {
             z_up: true,
             smooth: true,
             wire: false,
-            enamel: m.recipe.is_some(),
-            color: m.colors && m.recipe.as_ref().is_none_or(|r| r.parts.len() > 1 || r.job.overlay.is_some()),
+            enamel: m.recipe.as_ref().is_some_and(|r| r.job.selection_label.is_none()),
+            color: m.colors && m.recipe.as_ref().is_none_or(|r| r.parts.len() > 1 || r.job.overlay.is_some() || r.job.selection_label.is_some()),
             tint: [246, 232, 205],
         };
         if m.recipe.as_ref().is_some_and(|r| r.parts.len() > 1) {

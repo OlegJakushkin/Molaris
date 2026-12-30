@@ -332,8 +332,36 @@ impl Viewer {
                     self.launch.guide = false;
                     if let Some(neighbor) = self.launch.site.take() {
                         s.teeth.reformat.use_site(neighbor);
-                        if let Some(Action::Mesh(ref mut job)) = action {
-                            job.overlay = s.teeth.reformat.zone().cloned();
+                        if let Some(cut) = self.launch.contrast.take()
+                            && let Some(r) = &s.teeth.data
+                        {
+                            if !crate::dental::contrast::LEVELS.contains(&cut) {
+                                self.error = Some("Choose --contrast 10, 15, 20 or 25.".to_owned());
+                                self.launch.region = false;
+                                action = None;
+                            }
+                            s.teeth.reformat.use_contrast(&s.v, r, cut);
+                        }
+                        let zone = s.teeth.reformat.zone();
+                        if std::mem::take(&mut self.launch.region) {
+                            action = match zone.map(crate::meshing::Job::selection) {
+                                Some(Ok(job)) => Some(Action::Mesh(Box::new(job))),
+                                Some(Err(e)) => {
+                                    self.error = Some(e.to_string());
+                                    None
+                                }
+                                None => {
+                                    self.error = Some("No native selection to mesh at this contact and threshold.".to_owned());
+                                    None
+                                }
+                            };
+                        } else if let Some(Action::Mesh(ref mut job)) = action {
+                            if let Some(zone) = zone {
+                                job.overlay = Some(zone.clone());
+                            } else {
+                                action = None;
+                                self.error = Some("No region to show on this tooth at the selected contact and threshold.".to_owned());
+                            }
                         }
                     }
                     if self.launch.sketch {

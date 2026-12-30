@@ -3,7 +3,7 @@
 //! six-connected intensity selection. Neither method delineates pathology.
 use super::{
     Review,
-    contact::{Contact, crown},
+    contact::{Contact, EPS_MM, crown},
     neighbors,
 };
 use crate::{
@@ -27,9 +27,11 @@ pub struct Zone {
     pub samples: Vec<usize>,
     pub grid: Grid,
     raster: Vec<u8>,
+    /// Only the mesh preview uses a projected footprint. Editing and NIfTI use samples.
+    pub(super) projection: Option<Box<Zone>>,
 }
 impl Zone {
-    fn new(g: Grid, tooth: u8, toward: Option<u8>, title: String, rgb: [u8; 3], samples: Vec<usize>) -> Option<Self> {
+    pub(super) fn new(g: Grid, tooth: u8, toward: Option<u8>, title: String, rgb: [u8; 3], samples: Vec<usize>) -> Option<Self> {
         let mut bounds = Bounds::single(g.voxel(*samples.first()?));
         for &i in &samples {
             bounds.include(g.voxel(i));
@@ -38,7 +40,7 @@ impl Zone {
         if n > 4_194_304 {
             return None;
         }
-        let mut zone = Self { tooth, toward, title, rgb, bounds, samples, grid: g, raster: vec![0; n as usize] };
+        let mut zone = Self { tooth, toward, title, rgb, bounds, samples, grid: g, projection: None, raster: vec![0; n as usize] };
         for &i in &zone.samples {
             let k = zone.index(g.voxel(i));
             zone.raster[k] = 1;
@@ -59,8 +61,14 @@ impl Zone {
         }
         self.hit(p.round().as_uvec3())
     }
+    pub fn projection(&self) -> Option<&Self> {
+        self.projection.as_deref()
+    }
     /// Nearest-cell visualization tolerance for a surface extracted at half-voxels.
     pub fn on_surface(&self, lps: Vec3) -> bool {
+        if let Some(projection) = self.projection() {
+            return projection.on_surface(lps);
+        }
         let p = (self.grid.axes.transpose() * (lps - self.grid.origin)) / self.grid.spacing;
         let lo = (p - Vec3::splat(0.85)).ceil().as_uvec3();
         let hi = (p + Vec3::splat(0.85)).floor().as_uvec3();
@@ -99,7 +107,7 @@ impl Zone {
         let t = r.find(n)?;
         let side = usize::from(c.pair[1] == n);
         let other = c.pair[1 - side];
-        let base = g.lps(crown(r, g, n)?);
+        let base = crown(r, g, n)?;
         let toward = g.axes * (c.back * g.spacing) * if side == 0 { 1. } else { -1. };
         let outside = g.axes * (c.cheek * g.spacing);
         let mut candidates = Vec::new();
@@ -113,9 +121,9 @@ impl Zone {
                     if r.layers.mask[i] != t.id {
                         continue;
                     }
-                    let d = g.lps(q.as_vec3()) - base;
+                    let d = g.axes * ((q.as_vec3() - base) * g.spacing);
                     let (a, b, h) = (d.dot(toward), d.dot(outside), d.z);
-                    if a < 0.65 || (b / 2.85).powi(2) + (h / 2.55).powi(2) > 1. {
+                    if a < 0.65 - EPS_MM || (b / 2.85).powi(2) + (h / 2.55).powi(2) > 1. {
                         continue;
                     }
                     let key = ((b * 4. + 16.).round() as usize) + 32 * ((h * 4. + 16.).round() as usize);
@@ -133,7 +141,7 @@ impl Zone {
             .filter_map(|(i, k, a)| {
                 let edge = [k, k - 1, k + 1, k - 32, k + 32].into_iter().fold(f32::NEG_INFINITY, |m, s| m.max(surface[s]));
                 // This fixed locator thickness has no relation to lesion depth.
-                (edge - a <= 1.20 && a >= apex - 2.25).then_some(i)
+                (edge - a <= 1.20 + EPS_MM && a >= apex - 2.25 - EPS_MM).then_some(i)
             })
             .collect::<Vec<_>>();
         let site = r.report.as_ref().and_then(|doc| doc.find(n)).and_then(|v| v.sites.iter().find(|s| s.toward == other));
@@ -167,6 +175,28 @@ impl Zone {
             j += 1;
         }
         Self::new(g, n, None, format!("FDI {n} · signal selection"), SEEDED, result).context("Check selection size")
+    }
+    /// Iterate the acquired cells on a single slice. Edges are visible only at
+    /// a transition to the outside, independently of viewport zoom and rotation.
+    pub fn slice_cells(&self, plane: crate::volume::Plane, slice: u32, mut emit: impl FnMut([Vec3; 4], [bool; 4])) {
+        let [x, y, z] = plane.axes();
+        if slice < self.bounds.lo[z] || slice > self.bounds.hi[z] {
+            return;
+        }
+        let mut u = Vec3::ZERO;
+        let mut v = Vec3::ZERO;
+        u[x] = 0.5;
+        v[y] = 0.5;
+        for &i in &self.samples {
+            let q = self.grid.voxel(i);
+            if q[z] != slice {
+                continue;
+            }
+            let c = q.as_vec3();
+            let corners = [c - u - v, c + u - v, c + u + v, c - u + v];
+            let edges = [-v, u, v, -u].map(|d| !self.local_point(c + 2. * d));
+            emit(corners, edges);
+        }
     }
     /// Render a transparent fill with a high-contrast one-pixel rim on any
     /// source section. The underlying sample buffer remains unchanged.

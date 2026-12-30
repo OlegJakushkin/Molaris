@@ -62,9 +62,22 @@ impl ModelUi {
     fn surface_controls(&mut self, ui: &mut Ui, next: &mut Option<Action>) {
         let Some(r) = &self.model.recipe else { return };
         section(ui, &r.job.title(), ph::TOOTH);
+        if let Some(name) = &r.job.selection_label {
+            ui.label(RichText::new(name).color(MODEL));
+            ui.label(
+                RichText::new("Surface from selected native voxels. Its extent depends on the signal filter. This is not a measure of tissue loss.")
+                    .size(12.5)
+                    .color(DIM),
+            );
+        }
         if let Some(zone) = &r.job.overlay {
             ui.label(RichText::new(&zone.title).color(Color32::from_rgb(zone.rgb[0], zone.rgb[1], zone.rgb[2])));
-            ui.label(RichText::new("Color marks the selection touching this surface. It cannot establish disease. PLY keeps the color.").size(12.5).color(DIM));
+            let caption = if zone.projection().is_some() {
+                "Violet projects lower internal signal onto the tooth. It cannot show depth or diagnose decay. PLY keeps the color."
+            } else {
+                "Color marks the selection touching this surface. It cannot establish disease. PLY keeps the color."
+            };
+            ui.label(RichText::new(caption).size(12.5).color(DIM));
         }
         let o = &mut self.options;
         ui.label(RichText::new("Base tessellation").size(13.5).color(DIM));

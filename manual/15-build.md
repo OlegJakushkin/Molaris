@@ -52,3 +52,17 @@ python manual/check.py
 ```
 
 Open **docs/index.html** directly or publish the **docs** directory as static files. No server-side code or JavaScript framework is required.
+
+## Package the viewer
+
+In a clean, reviewed checkout, build the release with the locked dependencies. The Windows scripts use Python 3.11 or later and Git. Use a fresh destination outside the checkout.
+
+```powershell
+$env:RUSTFLAGS = "--remap-path-prefix=$($env:USERPROFILE)=/build"
+cargo build --release --locked
+New-Item -ItemType Directory -Path ..\Molaris-dist
+python scripts/notices.py ..\Molaris-dist\THIRD_PARTY.txt
+python scripts/package.py ..\Molaris-dist
+```
+
+The packaging script takes the executable, notices and selected tracked documentation and license files. It verifies the ZIP contents and writes a SHA-256 checksum. Inspect the source and screenshots for private data before distribution.

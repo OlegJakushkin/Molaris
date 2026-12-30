@@ -20,6 +20,8 @@ Extract the [Windows archive](https://github.com/OlegJakushkin/Molaris/releases/
 .\Molaris.exe --demo
 .\Molaris.exe --demo --tooth 26 --site 25 --guide
 .\Molaris.exe --demo --mesh 26 --site 25
+.\Molaris.exe --demo --tooth 26 --site 25 --contrast 15 --guide
+.\Molaris.exe --demo --mesh 26 --site 25 --contrast 15 --region
 .\Molaris.exe "D:\Studies\Example\Data"
 ```
 
@@ -39,7 +41,9 @@ The app expects a regular axial stack of single-frame grayscale DICOM slices wit
 
 [![Contact review on the modified public STS-Tooth example](docs/assets/demo-contact.webp)](https://olegjakushkin.github.io/Molaris/regions.html)
 
-An orange contact band locates the surface facing a neighbour. Its depth is fixed. **Seed** extracts a connected signal region within a tooth. **Extract cue** copies the native samples behind an experimental shape check. None of these establishes the boundary of a cavity.
+An orange contact band locates the surface facing a neighbour. Its depth is fixed. **Low signal** compares acquired samples with other parts of the same crown at a similar height and depth. Switch between four cutoffs. Use **Mesh region** to extract the internal samples or **Mesh tooth** to project color onto the outside. [Inspect the algorithm](src/dental/contrast.rs) or [export the masks, ranks and surfaces](https://olegjakushkin.github.io/Molaris/formats.html#signal-comparison-exports).
+
+**Seed** extracts a connected signal region within a tooth. **Extract cue** copies the native samples behind an experimental shape check. None of these establishes the boundary of a cavity.
 
 ## Two separate model workflows
 

@@ -317,7 +317,7 @@ impl Study {
             slice: self.pos[a],
             window: self.window,
             labels: if teeth { self.teeth.overlay } else { self.look.labels },
-            alpha: if teeth { 0.31 } else { self.mask_opacity },
+            alpha: if teeth { if self.teeth.reformat.zone().is_some() { 0.15 } else { 0.31 } } else { self.mask_opacity },
             preview: self.preview.then_some(([self.look.threshold, self.look.ceiling], self.look.clip)),
             revision: layers.revision.wrapping_mul(128).wrapping_add(layers.active as u64),
             radius: self.slab,
@@ -335,6 +335,34 @@ impl Study {
             let uv = plane.uv(g, v);
             map.to_screen(uv.x, uv.y)
         };
+        if teeth
+            && self.teeth.overlay
+            && self.slab == 0
+            && let Some(zone) = self.teeth.reformat.zone()
+        {
+            let [red, green, blue] = zone.rgb;
+            let fill = Color32::from_rgba_unmultiplied(red, green, blue, 105);
+            let border = Stroke::new(1.35, Color32::from_rgb(red, green, blue));
+            let mut shape = egui::Mesh::default();
+            let mut edges = Vec::new();
+            zone.slice_cells(plane, self.pos[a], |points, outline| {
+                let corners = points.map(screen);
+                let base = shape.vertices.len() as u32;
+                for corner in corners {
+                    shape.colored_vertex(corner, fill);
+                }
+                shape.indices.extend([0, 1, 2, 0, 2, 3].map(|i| base + i));
+                for (i, draw) in outline.into_iter().enumerate() {
+                    if draw {
+                        edges.push(egui::Shape::line_segment([corners[i], corners[(i + 1) % 4]], border));
+                    }
+                }
+            });
+            if !shape.indices.is_empty() {
+                p.add(egui::Shape::mesh(shape));
+                p.extend(edges);
+            }
+        }
         let uv = plane.uv(g, self.pos.as_vec3());
         let c = screen(self.pos.as_vec3());
         let [x, y, _] = plane.axes();

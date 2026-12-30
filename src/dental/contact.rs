@@ -5,6 +5,10 @@ use crate::volume::{Grid, Volume, Window};
 use glam::{UVec3, Vec3};
 use image::{GrayImage, Luma};
 
+/// Absorb single-precision rounding at physical cutoffs, e.g. 17 × 0.3 mm.
+/// This is less than a thousandth of a typical dental voxel.
+pub(super) const EPS_MM: f32 = 0.0001;
+
 #[derive(Clone, Copy, Debug)]
 pub struct Contact {
     /// Mesial then distal FDI, on the same side of one arch.
@@ -34,7 +38,7 @@ pub(super) fn crown(r: &Review, grid: Grid, n: u8) -> Option<Vec3> {
                 let at = UVec3::new(x, y, z);
                 if r.layers.mask[grid.index(at)] == t.id {
                     let p = at.as_vec3();
-                    points.push((grid.lps(p).z * sense, p));
+                    points.push(((grid.axes * (p * grid.spacing)).z * sense, p));
                 }
             }
         }
@@ -48,7 +52,7 @@ pub(super) fn crown(r: &Review, grid: Grid, n: u8) -> Option<Vec3> {
     let mut sum = glam::DVec3::ZERO;
     let mut count = 0;
     for (z, p) in points {
-        if (0.3..=5.1).contains(&(z - start)) {
+        if (0.3 - EPS_MM..=5.1 + EPS_MM).contains(&(z - start)) {
             sum += p.as_dvec3();
             count += 1;
         }
@@ -76,7 +80,7 @@ impl Contact {
                 let Some(q) = crown(r, g, m) else {
                     continue;
                 };
-                let diff = g.lps(q) - g.lps(p);
+                let diff = g.axes * ((q - p) * g.spacing);
                 if diff.z.abs() > 5.0 || !(2.5..=14.5).contains(&diff.truncate().length()) {
                     continue;
                 }
@@ -91,7 +95,7 @@ impl Contact {
         result
     }
     fn from_centres(g: Grid, pair: [u8; 2], [a, b]: [Vec3; 2]) -> Self {
-        let direction = (g.lps(b) - g.lps(a)).with_z(0.).normalize();
+        let direction = (g.axes * ((b - a) * g.spacing)).with_z(0.).normalize();
         let outward = direction.cross(Vec3::Z) * if is_right(pair[0]) { -1. } else { 1. };
         let basis = |x: Vec3| g.axes.transpose() * x / g.spacing;
         Self { pair, origin: (a + b) * 0.5, back: basis(direction), cheek: basis(outward), up: basis(Vec3::Z) }

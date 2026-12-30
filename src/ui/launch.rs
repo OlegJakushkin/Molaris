@@ -8,6 +8,8 @@ pub struct Launch {
     pub mesh: bool,
     pub guide: bool,
     pub site: Option<u8>,
+    pub contrast: Option<u8>,
+    pub region: bool,
     pub sketch: bool,
     pub detail: bool,
     pub snapshot: Option<PathBuf>,
@@ -43,6 +45,8 @@ impl Launch {
                 Some("--compat") => o.compat = true,
                 Some("--guide") => o.guide = true,
                 Some("--site") => o.site = args.next().and_then(|n| n.to_str()?.parse().ok()),
+                Some("--contrast") => o.contrast = Some(args.next().and_then(|n| n.to_str()?.parse().ok()).unwrap_or(0)),
+                Some("--region") => o.region = true,
                 Some("--sketch") => o.sketch = true,
                 Some("--sr4") => o.detail = true,
                 Some("--tooth" | "--mesh") => {

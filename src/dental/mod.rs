@@ -1,5 +1,6 @@
 //! Research tooth labelling and localized image review.
 pub mod contact;
+pub mod contrast;
 pub mod import;
 pub mod predict;
 pub mod report;

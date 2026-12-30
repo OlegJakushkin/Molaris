@@ -136,5 +136,47 @@ fn bundled_public_example_is_self_contained() -> anyhow::Result<()> {
     let z = Zone::contact(v.grid, &r, 26, c).expect("contact guide");
     assert_eq!(z.toward, Some(25));
     assert!(z.samples.len() > 500);
+    use molaris::{dental::contrast::Contrast, meshing::Job, volume::Plane};
+    let c = Contrast::measure(&v, &r, &z)?;
+    assert_eq!(c.counts(), [445, 687, 877, 1059]);
+    let shifted = molaris::volume::Grid { origin: v.grid.origin + Vec3::new(-2048., 1976., 1310.), ..v.grid };
+    let other = Contact::for_tooth(shifted, &r, 26).into_iter().find(|c| c.pair == [25, 26]).unwrap();
+    assert_eq!(Zone::contact(shifted, &r, 26, other).unwrap().samples, z.samples);
+    let mut last: Option<&Zone> = None;
+    for zone in c.selections.iter().flatten() {
+        let projected = zone.projection().unwrap();
+        assert!(zone.samples.iter().all(|&i| z.hit(v.grid.voxel(i)) && !projected.hit(v.grid.voxel(i))));
+        assert!(projected.samples.iter().all(|&i| r.layers.mask[i] == r.find(26).unwrap().id));
+        if let Some(inside) = last {
+            assert!(inside.samples.iter().all(|&i| zone.hit(v.grid.voxel(i))));
+        }
+        last = Some(zone);
+        for plane in Plane::ALL {
+            let axis = plane.axis();
+            let mut count = 0;
+            for slice in zone.bounds.lo[axis]..=zone.bounds.hi[axis] {
+                zone.slice_cells(plane, slice, |corners, _| {
+                    let center = (corners[0] + corners[2]) * 0.5;
+                    assert_eq!(center[axis], slice as f32);
+                    assert!(zone.local_point(center));
+                    count += 1;
+                });
+            }
+            assert_eq!(count, zone.samples.len());
+        }
+    }
+    let zone = c.selections[1].as_ref().unwrap();
+    let job = Job::selection(zone)?;
+    assert_eq!(job.grid.origin, v.grid.lps(zone.bounds.lo.as_vec3()));
+    assert_eq!(job.mask.iter().filter(|&&x| x == 1).count(), zone.samples.len());
+    let surface = job.build(&p)?;
+    assert!(surface.source_mm3 > 0.);
+    assert!(surface.mesh.positions.iter().all(|&pt| {
+        let at = (v.grid.axes.transpose() * (pt - v.grid.origin)) / v.grid.spacing;
+        at.cmpge(zone.bounds.lo.as_vec3() - Vec3::splat(0.501)).all() && at.cmple(zone.bounds.hi.as_vec3() + Vec3::splat(0.501)).all()
+    }));
+    let mut flat = v;
+    flat.voxels.fill(1024);
+    assert_eq!(Contrast::measure(&flat, &r, &z)?.counts(), [0; 4]);
     Ok(())
 }
