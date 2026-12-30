@@ -112,8 +112,11 @@
       const a = el("a"); a.href = r.url;
       a.append(el("small", r.group + (r.title !== r.page ? " / " + r.page : "")), el("strong",r.title));
       if (words.length && r.body) {
-        const start = Math.max(0, normalize(r.body).indexOf(words[0])-34);
-        a.append(el("p",(start?"…":"")+r.body.slice(start,start+126)+(r.body.length>start+126?"…":"")));
+        const match = normalize(r.title).includes(words[0]) ? 0 : normalize(r.body).indexOf(words[0]);
+        const start = match <= 54 ? 0 : r.body.lastIndexOf(" ", match-26)+1;
+        const end = r.body.length <= start+140 ? r.body.length : r.body.lastIndexOf(" ",start+140);
+        const snippet = r.body.slice(start,end>start ? end : start+140);
+        a.append(el("p",(start?"…":"")+snippet+(r.body.length>start+snippet.length?"…":"")));
       }
       a.onpointermove = () => choose(i,false);
       a.onclick = () => search.close();
@@ -171,14 +174,23 @@
     };
     for (const [right,left,n] of [[1,2,8],[5,6,5],[8,7,5],[4,3,8]]) {
       const row = el("div"); row.className="row";
+      let half;
       for (let i=0;i<16;i++) {
+        if (i===0 || i===8) {
+          half=el("div"); half.className="half";
+          const pos=positions[((i===0?right:left)-1)%4];
+          half.dataset.caption=pos[0].toUpperCase()+pos.slice(1)+(n===5?" · Primary":" · Permanent");
+          half.setAttribute("role","group");
+          half.setAttribute("aria-label",half.dataset.caption);
+          row.append(half);
+        }
         const d=i<8 ? 8-i : i-7;
-        if (d>n) { row.append(el("span")); continue; }
+        if (d>n) { half.append(el("span")); continue; }
         const id = (i<8?right:left)*10+d, b=el("button",String(id));
         b.type="button"; b.className = n===5 ? "baby" : "adult";
         b.setAttribute("aria-label","FDI "+id);
         b.onclick=()=>explain(id);
-        buttons.set(id,b); row.append(b);
+        buttons.set(id,b); half.append(b);
       }
       chart.append(row);
     }

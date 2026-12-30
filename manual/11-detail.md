@@ -2,7 +2,7 @@ Teeth and surfaces | 4× dental detail
 
 The built-in 3D network estimates a finer grid for one small region at a time. The native data remain available on the left for comparison.
 
-<figure><div class="swipe"><img width="540" height="382" src="assets/native.webp" alt="Original voxels of the public dental demo"><img width="540" height="382" src="assets/estimate.webp" alt="4× estimate of the same region"><span class="a">Source</span><span class="b">4× estimate</span><div class="line"></div><input type="range" min="0" max="100" value="50" aria-label="Reveal original voxels or the 4× estimate"></div><figcaption>Drag the divider or use the arrow keys to compare the same location on the modified public STS-Tooth demo.</figcaption></figure>
+<figure><div class="swipe"><img width="708" height="708" src="assets/native.webp" alt="Original voxels of the public dental demo"><img width="708" height="708" src="assets/estimate.webp" alt="4× estimate of the same region"><span class="a">Source</span><span class="b">4× estimate</span><div class="line"></div><input type="range" min="0" max="100" value="50" aria-label="Reveal original voxels or the 4× estimate"></div><figcaption>Drag the divider or use the arrow keys to compare the same location on the modified public STS-Tooth demo.</figcaption></figure>
 
 ## Open the comparison
 

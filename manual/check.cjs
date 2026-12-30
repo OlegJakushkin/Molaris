@@ -23,6 +23,10 @@ const q = $('#query');
 q.value = 'FDI mask';
 q.dispatchEvent(new home.Event('input'));
 assert([...home.document.querySelectorAll('#matches a')].some(a => a.href.includes('numbering.html')));
+q.value='4x';
+q.dispatchEvent(new home.Event('input'));
+assert($('#matches a').href.endsWith('detail.html'));
+assert($('#matches a p').textContent.startsWith('The built-in'));
 q.value='mesh';
 q.dispatchEvent(new home.Event('input'));
 q.dispatchEvent(new home.KeyboardEvent('keydown',{key:'ArrowDown'}));
@@ -44,6 +48,14 @@ assert(!$('#photo').open);
 const w = page('numbering');
 const chart = w.document.querySelector('.chart');
 assert.equal(chart.querySelectorAll('button').length,52);
+assert.equal(chart.querySelectorAll('.half').length,8);
+assert.equal(chart.querySelector('[aria-label="FDI 65"]').parentElement.dataset.caption,'Upper left · Primary');
+assert.equal(chart.querySelector('[aria-label="FDI 46"]').parentElement.dataset.caption,'Lower right · Permanent');
+for (const b of chart.querySelectorAll('button')) {
+  b.click();
+  assert(chart.querySelector('output').textContent.startsWith('FDI '+b.textContent+' · '));
+  assert.equal(chart.querySelectorAll('[aria-pressed=true]').length,1);
+}
 for (const [n,s] of [[55,'15'],[35,'75'],[26,'no primary'],[41,'81'],[72,'32']]) {
   chart.querySelector('[aria-label="FDI '+n+'"]').click();
   assert(chart.querySelector('output').textContent.includes(s));
